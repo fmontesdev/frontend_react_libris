@@ -1,0 +1,11 @@
+services:
+  libris-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: libris
+    ports:
+      - '8050:80'
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production

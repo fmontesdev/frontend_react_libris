@@ -1,0 +1,23 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": ["src"],
+  "entryPointStrategy": "expand",
+  "out": "docs/api",
+  "tsconfig": "tsconfig.app.json",
+  "exclude": [
+    "**/*.test.ts",
+    "src/test/**",
+    "**/*.d.ts"
+  ],
+  "readme": "none",
+  "excludeExternals": true,
+  "excludePrivate": false,
+  "excludeProtected": false,
+  "validation": {
+    "notExported": false,
+    "notDocumented": false,
+    "invalidLink": false
+  },
+  "categorizeByGroup": false,
+  "sort": ["source-order"]
+}

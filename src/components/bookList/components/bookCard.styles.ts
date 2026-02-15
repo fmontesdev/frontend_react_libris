@@ -1,0 +1,176 @@
+import { alpha, type SxProps, type Theme } from '@mui/material/styles'
+
+/**
+ * Estilos de `BookListCard` y su estado skeleton.
+ *
+ * Contempla interacciones hover/focus, overlays, banda de metadata
+ * y adaptación para usuarios con `prefers-reduced-motion`.
+ */
+export const bookListCardStyles = {
+  layout: {
+    ratingRowDirection: 'row' as const,
+    ratingRowSpacing: 0.5,
+    ratingRowAlignItems: 'center' as const,
+    skeletonStackSpacing: 0.7,
+  },
+  content: {
+    width: '100%',
+    height: '100%',
+    position: 'relative',
+  } as SxProps<Theme>,
+  cardShell: {
+    width: '100%',
+    aspectRatio: '2 / 3',
+    borderRadius: 2.25,
+    position: 'relative',
+    overflow: 'hidden',
+    borderStyle: 'solid',
+    borderWidth: 1,
+    borderColor: 'divider',
+    bgcolor: 'background.paper',
+  } as SxProps<Theme>,
+  card: (selected = false): SxProps<Theme> => (theme) => ({
+    width: '100%',
+    aspectRatio: '2 / 3',
+    borderRadius: 2.25,
+    position: 'relative',
+    transformOrigin: 'center',
+    overflow: 'hidden',
+    borderStyle: 'solid',
+    borderWidth: selected ? 2 : 1,
+    borderColor: selected ? 'primary.main' : 'divider',
+    bgcolor: 'background.paper',
+    transition: 'transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease',
+    '&:hover, &:focus-within': {
+      transform: 'scale(1.015)',
+      borderColor: 'primary.main',
+      boxShadow: `0 10px 24px ${alpha(theme.palette.primary.main, 0.22)}`,
+      '& .book-image': {
+        transform: 'scale(1.025)',
+        filter: 'saturate(1.08) contrast(1.04)',
+      },
+      '& .book-overlay': {
+        opacity: 1,
+      },
+      '& .book-label-band': {
+        bgcolor: alpha(theme.palette.background.default, 0.82),
+        borderColor: alpha(theme.palette.primary.main, 0.52),
+      },
+    },
+    '@media (prefers-reduced-motion: reduce)': {
+      transition: 'none',
+      '& .book-image, & .book-overlay, & .book-label-band': {
+        transition: 'none',
+      },
+    },
+  }),
+  actionArea: {
+    width: '100%',
+    height: '100%',
+    display: 'block',
+    position: 'relative',
+    textAlign: 'left',
+    '&:focus-visible': {
+      outline: '2px solid',
+      outlineColor: 'primary.main',
+      outlineOffset: -2,
+    },
+  } as SxProps<Theme>,
+  image: (isLoaded = true): SxProps<Theme> => ({
+    position: 'absolute',
+    inset: 0,
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover',
+    display: 'block',
+    transform: 'scale(1)',
+    opacity: isLoaded ? 1 : 0,
+    transition: 'transform 0.4s ease, filter 0.4s ease, opacity 260ms ease',
+  }),
+  imageSkeleton: {
+    position: 'absolute',
+    inset: 0,
+    zIndex: 0,
+    transform: 'none',
+  } as SxProps<Theme>,
+  overlay: ((theme) => ({
+    position: 'absolute',
+    inset: 0,
+    background: `linear-gradient(180deg, transparent 30%, ${alpha(theme.palette.common.black, 0.2)} 70%, ${alpha(theme.palette.common.black, 0.5)} 100%)`,
+    opacity: 0.88,
+    transition: 'opacity 0.35s ease',
+    pointerEvents: 'none',
+    zIndex: 1,
+  })) as SxProps<Theme>,
+  labelBand: ((theme) => ({
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'flex-end',
+    gap: 0.8,
+    bgcolor: alpha(theme.palette.background.default, 0.74),
+    background: `linear-gradient(180deg, ${alpha(theme.palette.background.default, 0.62)} 0%, ${alpha(theme.palette.background.default, 0.78)} 100%)`,
+    backdropFilter: 'blur(4px) saturate(115%)',
+    WebkitBackdropFilter: 'blur(4px) saturate(115%)',
+    borderTop: '1px solid',
+    borderColor: alpha(theme.palette.primary.main, 0.35),
+    px: 1.5,
+    pt: 2,
+    pb: 1.7,
+    zIndex: 3,
+    transition: 'transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease',
+  })) as SxProps<Theme>,
+  title: {
+    fontSize: '1.14rem',
+    fontWeight: 800,
+    lineHeight: 1.24,
+    letterSpacing: 0.1,
+    color: 'common.white',
+    textShadow: '0 1px 2px rgba(0, 0, 0, 0.28)',
+    whiteSpace: 'nowrap',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+  } as SxProps<Theme>,
+  authors: {
+    fontSize: '0.9rem',
+    fontWeight: 600,
+    lineHeight: 1.2,
+    color: 'common.white',
+    opacity: 0.86,
+    whiteSpace: 'nowrap',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+  } as SxProps<Theme>,
+  ratingRow: {
+    justifyContent: 'flex-start',
+  } as SxProps<Theme>,
+  ratingIcon: {
+    color: 'primary.light',
+    fontSize: '1.1rem',
+    opacity: 1,
+  } as SxProps<Theme>,
+  ratingText: {
+    fontSize: '0.9rem',
+    fontWeight: 700,
+    lineHeight: 1,
+    display: 'inline-flex',
+    alignItems: 'center',
+    color: 'primary.light',
+    opacity: 1,
+  } as SxProps<Theme>,
+  skeletonTitle: {
+    width: '78%',
+    height: 26,
+  } as SxProps<Theme>,
+  skeletonAuthors: {
+    width: '62%',
+    height: 22,
+  } as SxProps<Theme>,
+  skeletonRating: {
+    width: '28%',
+    height: 20,
+  } as SxProps<Theme>,
+}
